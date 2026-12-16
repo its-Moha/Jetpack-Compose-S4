@@ -1,19 +1,13 @@
 package com.example.jetpackcomposes4
 
-import android.Manifest
-import android.content.pm.PackageManager
 import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
@@ -22,9 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextAlign
-import androidx.core.app.ActivityCompat
 import kotlinx.coroutines.launch
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -97,50 +88,11 @@ fun Tap4() {
             .verticalScroll(rememberScrollState())
     ) {
 
-        val context = LocalContext.current
 
 
+        ShowNotification()
 
-       val permissionLauncher = rememberLauncherForActivityResult(
-           contract = ActivityResultContracts.RequestPermission()
-       ) { isGranted ->
-
-           if (isGranted){
-               createNotificationChannel(context)
-           }
-       }
-
-        Button(
-            onClick = @androidx.annotation.RequiresPermission(android.Manifest.permission.POST_NOTIFICATIONS) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    permissionLauncher.launch(
-                        Manifest.permission.POST_NOTIFICATIONS
-                    )
-                } else {
-                    if (ActivityCompat.checkSelfPermission(
-                            context,
-                            Manifest.permission.POST_NOTIFICATIONS
-                        ) != PackageManager.PERMISSION_GRANTED
-                    ) {
-                        // TODO: Consider calling
-                        //    ActivityCompat#requestPermissions
-                        // here to request the missing permissions, and then overriding
-                        //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
-                        //                                          int[] grantResults)
-                        // to handle the case where the user grants the permission. See the documentation
-                        // for ActivityCompat#requestPermissions for more details.
-
-                    }
-                    createNotificationChannel(context)
-                }
-            }
-        ) {
-            Text(
-                "Show Notification",
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center
-            )
-        }
+        ShowLocation()
 
     }
 }
