@@ -159,6 +159,40 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+
+    // Activity life cycle
+    override fun onStart() {
+        super.onStart()
+        println("onStar()")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        println("onResume()")
+    }
+
+    // it moves in to background or it lost focus
+    override fun onPause() {
+        super.onPause()
+        println("onPause()")
+    }
+
+    //gets invisible to the user
+    override fun onStop() {
+        super.onStop()
+        println("onStop()")
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        println("onRestart()")
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        println("onDestroy()")
+    }
+
     }
 
 
@@ -316,7 +350,6 @@ fun Tap3() {
         AudiPlayer()
     }
 }
-
 
 
 
