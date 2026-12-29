@@ -88,7 +88,9 @@ fun Tap4() {
             .padding(10.dp)
     ) {
 
-       ChangeBackgroundColor()
+        ChangeBackgroundColor()
+
+        Intents()
 
     }
 }

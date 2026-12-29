@@ -1,9 +1,12 @@
 package com.example.jetpackcomposes4
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,7 +20,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 
@@ -60,5 +68,56 @@ fun ChangeBackgroundColor(
             }
         }
 
+    }
+}
+
+@Composable
+fun Intents() {
+
+    val context = LocalContext.current
+
+
+    Column(
+        modifier = Modifier
+        .fillMaxWidth()
+        .padding(12.dp)
+        .background(Color.Gray)
+        .border(1.dp, Color.Black),
+    ){
+
+        Text(
+            "Intents In Android",
+            fontSize = 20.sp,
+            fontStyle = FontStyle.Normal,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(5.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(10.dp),
+            horizontalArrangement = Arrangement.SpaceAround,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            Button(onClick = {
+                Intent(context, MainActivity::class.java).also {
+                    context.startActivity(it)
+                }
+            }) {
+                Text("Explicit Intent")
+            }
+
+            Button(onClick = {
+                Intent(
+                    Intent.ACTION_VIEW,
+                    "https://www.youtube.com".toUri()
+                ).also {
+                    context.startActivity(it)
+                }
+            }) {
+                Text("Implicit Intent")
+            }
+        }
     }
 }
