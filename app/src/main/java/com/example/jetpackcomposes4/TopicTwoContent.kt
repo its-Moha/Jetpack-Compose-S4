@@ -109,12 +109,27 @@ fun Intents() {
             }
 
             Button(onClick = {
-                Intent(
-                    Intent.ACTION_VIEW,
-                    "https://www.youtube.com".toUri()
-                ).also {
-                    context.startActivity(it)
-                }
+//                Intent(
+//                    Intent.ACTION_MAIN,
+//
+//                    //"https://www.youtube.com".toUri()
+//                ).also {
+//                    it.`package` = "com.google.android.youtube"
+//                    try {
+//                        context.startActivity(it)
+//                    }catch (e: ActivityNotFoundException){
+//                        e.printStackTrace()
+//                    }
+//                }
+
+
+                val intent = Intent(Intent.ACTION_DIAL)
+                //data= sets the phone number.
+                // tel:	Tells Android this is a telephone number
+                //toUri() = converts the text into a Uri object.
+                    intent.data = "tel:0633535138".toUri()
+                    context.startActivity(intent)
+
             }) {
                 Text("Implicit Intent")
             }
