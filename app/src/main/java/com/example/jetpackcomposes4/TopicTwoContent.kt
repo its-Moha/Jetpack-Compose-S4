@@ -1,6 +1,9 @@
 package com.example.jetpackcomposes4
 
+import android.annotation.SuppressLint
 import android.content.Intent
+import android.net.Uri
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +14,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
@@ -28,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil3.compose.AsyncImage
 
 class BackgroundViewModel: ViewModel(){
 
@@ -135,4 +142,53 @@ fun Intents() {
             }
         }
     }
+}
+
+
+class ImageViewModel : ViewModel(){
+
+    var myUri:Uri? by mutableStateOf(null)
+        private set
+
+    fun updateUri(uri: Uri?){
+        this.myUri = uri
+    }
+
+}
+
+@Composable
+fun ImageFromChrome(
+    @SuppressLint("ContextCastToActivity")
+    myViewModel: ImageViewModel = viewModel(LocalContext.current as ComponentActivity)
+) {
+
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+            .background(Color.Gray)
+            .border(1.dp, Color.Black),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Spacer(modifier = Modifier.padding(10.dp))
+
+        if (myViewModel.myUri != null ) {
+
+            AsyncImage(
+                model = myViewModel.myUri,
+                contentDescription = null,
+                modifier = Modifier
+                    .padding(5.dp)
+                    .fillMaxWidth()
+                    .size(200.dp)
+                    .clip(CircleShape)
+            )
+        }else{
+            Text("No Image Sent Yet")
+
+        }
+    }
+
+
 }

@@ -92,6 +92,8 @@ fun Tap4() {
 
         Intents()
 
+        ImageFromChrome()
+
     }
 }
 @Composable
